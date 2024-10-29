@@ -2,9 +2,6 @@
 or more months, might as well have been written by someone else./
 
 ** A task-based approach
-    :PROPERTIES:
-    :CUSTOM_ID: a-task-based-approach
-    :END:
 
 Many people create a project directory containing a distinct folders for
 each type of file in the project, like =raw=, =code=, and =data=. I no
@@ -52,11 +49,8 @@ packages posted at [[https://github.com/jdingel]], such as
 [[https://github.com/jdingel/DingelMiscioDavis][DingelMiscioDavis]].
 
 ** Symbolic links
-    :PROPERTIES:
-    :CUSTOM_ID: symbolic-links
-    :END:
 
-One task's input is another task's output. It would horrible if we had
+One task's input is another task's output. It would be horrible if we had
 to move files from one task's =output= folder to another task's =input=
 folder. We don't. We automate the process using
 [[https://en.wikipedia.org/wiki/Symbolic_link#POSIX_and_Unix-like_operating_systems][symbolic
@@ -71,7 +65,7 @@ both makes the input source clear and means the input changes whenever
 the upstream output changes.
 
 Symbolic links are created by the =ln -s= command. The syntax to create
-a link that points to a target is = ln -s targetpath linkpath = The link
+a link that points to a target is =ln -s targetpath linkpath= The link
 points to the target. A few details:
 
 - If =targetpath= is a file and =linkpath= is a folder, the symbolic
@@ -102,8 +96,8 @@ Here's an example of a sequential ("snake") task flow with three tasks.
 The result of that last command shows something like
 
 #+BEGIN_SRC sh
-    lrwxr-xr-x  1 jdingel  30B Jun  2 10:14 eg/task3/input/result2.txt -> ../../task2/output/result2.txt
-    lrwxr-xr-x  1 jdingel  29B Jun  2 10:14 eg/task2/input/result1.txt -> ../../task1/output/result.txt
+    lrwxr-xr-x  1 levic  30B Oct  29 15:27 eg/task3/input/result2.txt -> ../../task2/output/result2.txt
+    lrwxr-xr-x  1 levic  29B Oct  29 15:27 eg/task2/input/result1.txt -> ../../task1/output/result.txt
 #+END_SRC
 
 This directory listing lets you see how one task's input points to
@@ -147,21 +141,21 @@ much more complicated structure that you can't remember. See our
 segregation paper]] for an example.
 
 ** All output is produced by tasks
-    :PROPERTIES:
-    :CUSTOM_ID: all-output-is-produced-by-tasks
-    :END:
 
 In reality, every number reported in your paper is produced by code.
 Your workflow (and your replication package) therefore should produce
 every such number as a file in an =output= folder. A summary statistic
 that appears in a sentence rather than in a table is still a
 code-produced number. If you hardcode some number in your paper's
-LaTeX file, I bet you'll forget to update it at least once (it's
+LaTeX file, I bet you'll forget to update it at least once (it's
 produced by code + human transcription and the latter is less reliable.)
 I've certainly produced drafts where the same number takes different
 values in a paragraph and in a table because code produced the latter
 but not the former.
 
 All output is produced by tasks. Our task workflow produces the final
-paper. See Patrick Ball at
-[[https://www.youtube.com/watch?v=ZSunU9GQdcI&t=40m27s][40:27]].
+paper. See Patrick Ball at [[https://www.youtube.com/watch?v=ZSunU9GQdcI&t=40m27s][40:27]].
+
+[fn:1] I owe this strategy to Patrick Ball's principled data processing presentation. See [[https://www.youtube.com/watch?v=ZSunU9GQdcI&t=28m00s][28:00-35:20]] of his talk.
+
+[fn:2] The =dot= command requires [[https://www.graphviz.org/][graphviz]]. This is likely installed already on your Linux system; on OS X, type =brew install graphviz= if you have use the Homebrew package manager.

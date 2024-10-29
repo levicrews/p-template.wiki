@@ -8,19 +8,16 @@ identified by date and author. At their best, logbook entries presenting
 results can be directly pasted into the first draft of the paper.
 
 ** Committing logbook entries
-    :PROPERTIES:
-    :CUSTOM_ID: committing-logbook-entries
-    :END:
 
 To add an entry this logbook:
 
-1. Write the logbook entry as a TeX file. The TeX file will be embedded
-   within the logbook TeX file, so do not include any LaTeX preamble.
+1. Write the logbook entry as a TeX file. The TeX file will be embedded
+   within the logbook TeX file, so do not include any LaTeX preamble.
 
 2. Insert the entry into the logbook by editing =logbook.tex=. The
    logbook entry (section) title should include an informative title,
    the date, and author. Follow it by =\input{}= with the filename. All
-   other content is in the entries' individual TeX files.
+   other content is in the entries' individual TeX files.
 
    #+BEGIN_EXAMPLE
        	\chapter{Call notes}

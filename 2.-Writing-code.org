@@ -2,14 +2,8 @@ This section is for us to agree upon best practices in coding. It's
 light at the moment.
 
 ** Language-free coding principles
-    :PROPERTIES:
-    :CUSTOM_ID: language-free-coding-principles
-    :END:
 
 *** Other people's principles
-     :PROPERTIES:
-     :CUSTOM_ID: other-peoples-principles
-     :END:
 
 - See chapter 6, chapter 7, and appendix A of Gentzkow and Shapiro's
   [[https://web.stanford.edu/~gentzkow/research/CodeAndData.pdf][Code
@@ -29,9 +23,6 @@ light at the moment.
   - Maintain the correspondence between the whiteboard math and the code
 
 *** Cleaning data
-     :PROPERTIES:
-     :CUSTOM_ID: cleaning-data
-     :END:
 
 I agree with
 [[https://web.stanford.edu/~gentzkow/research/CodeAndData.xhtml][Gentzkow
@@ -48,9 +39,6 @@ possible.
 #+END_QUOTE
 
 *** Do not hardcode values
-     :PROPERTIES:
-     :CUSTOM_ID: do-not-hardcode-values
-     :END:
 
 While I haven't fully embraced the
 [[https://en.wikipedia.org/wiki/Functional_programming][functional
@@ -67,9 +55,6 @@ once, and then refer to that repeatedly within your function.
 [[http://yaml.org/][YAML]] is a good format for constants.
 
 ** Sharing code across machines
-    :PROPERTIES:
-    :CUSTOM_ID: sharing-code-across-machines
-    :END:
 
 We almost always want to run code on multiple machines. Absolute file
 paths are problematic for shared code, because =/Users/jdingel/= is not
@@ -83,9 +68,6 @@ means of making shared code run on many machines:
 I strongly prefer the latter.
 
 *** Conditional absolute file paths
-     :PROPERTIES:
-     :CUSTOM_ID: conditional-absolute-file-paths
-     :END:
 
 Conditional absolute file paths exploit environmental variables to
 identify the machine and then set absolute file paths based on that. For
@@ -103,9 +85,6 @@ user-specific values.[fn:3] Here is a brief example in Stata.
 #+END_EXAMPLE
 
 *** Relative file paths
-     :PROPERTIES:
-     :CUSTOM_ID: relative-file-paths
-     :END:
 
 Relative file paths work on any machine because they are relative. In
 Jonathan's opinion, this is generally preferable. It means that code can
@@ -120,9 +99,6 @@ Absolute links may not work in clones of your repository - we recommend
 using relative links to refer to other files within your repository."
 
 *** Package management
-     :PROPERTIES:
-     :CUSTOM_ID: package-management
-     :END:
 
 Package dependencies should be identified by =requirements.txt=
 (Python), =Manifest.toml= (Julia), and so forth. Stata lacks a built-in
@@ -145,12 +121,9 @@ everything in one task is that oftentimes package installation requires
 internet access: on RCC, login nodes can touch the external internet,
 while compute nodes cannot.
 
-** Limit lines to at most 100 characters
-    :PROPERTIES:
-    :CUSTOM_ID: limit-lines-to-at-most-100-characters
-    :END:
+** Limit lines to at most 80 characters
 
-Files should have lines no longer than 100 characters in length. This is
+Files should have lines no longer than 80 characters in length. This is
 true both for code and TeX. The commands =diff= and =git diff= report
 lines that differ between files/commits. Really long lines of code
 therefore can be a nightmare, since one may have to scroll quite far to
@@ -179,3 +152,5 @@ for using LaTeX with version control systems]]
 
 - Add a meaningful and descriptive comment when committing your
   modifications to the repository.
+
+[fn:3] Type =help creturn= in Stata for exhaustive documentation of the available arguments.

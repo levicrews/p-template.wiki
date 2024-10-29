@@ -1,7 +1,4 @@
 ** Unix/Linux shell commands
-   :PROPERTIES:
-   :CUSTOM_ID: unixlinux-shell-commands
-   :END:
 
 [entry:unixshelltips]
 
@@ -12,9 +9,6 @@ command line, type =man <<command>>= to get the
 =<<comand>>=.
 
 *** Mac OS X is Unix and POSIX-compliant, not GNU/Linux
-    :PROPERTIES:
-    :CUSTOM_ID: mac-os-x-is-unix-and-posix-compliant-not-gnulinux
-    :END:
 
 Mac OS X is based on the Darwin operating system, which is based on BSD.
 It [[https://www.opengroup.org/openbrand/register/apple.htm][counts as
@@ -48,9 +42,6 @@ GNU/Linux but doesn't work on Mac OS X. Here's a short list:
     X but isn't really compatible with Linux.
 
 *** Navigating the file system
-    :PROPERTIES:
-    :CUSTOM_ID: navigating-the-file-system
-    :END:
 
 - =pwd=: identify the "present working directory"
 
@@ -82,9 +73,6 @@ GNU/Linux but doesn't work on Mac OS X. Here's a short list:
   [[https://kb.iu.edu/d/agye][scp]]
 
 *** Navigating text
-    :PROPERTIES:
-    :CUSTOM_ID: navigating-text
-    :END:
 
 - =ctrl-A= jumps to beginning of line
 
@@ -95,9 +83,6 @@ GNU/Linux but doesn't work on Mac OS X. Here's a short list:
 - =ctrl-U= kills content (cuts) from cursor to beginning of line
 
 *** Piping and writing to file
-    :PROPERTIES:
-    :CUSTOM_ID: piping-and-writing-to-file
-    :END:
 
 A [[https://en.wikipedia.org/wiki/Pipeline_(Unix)][pipeline]] is a
 sequence of processes chained together by their standard streams, so
@@ -135,9 +120,6 @@ already exists. Use =>>= to append to an existing file.
   but reports that the write operation succeeded)
 
 *** Text processing
-    :PROPERTIES:
-    :CUSTOM_ID: text-processing
-    :END:
 
 - =cat=: Reads files sequentially, writing them to standard output. The
   name is derived from its function to concatenate files. At the command
@@ -179,9 +161,6 @@ Combine these well and you get something like
 Tools can be 235x Faster than your Hadoop Cluster]]".
 
 *** Emacs
-    :PROPERTIES:
-    :CUSTOM_ID: emacs
-    :END:
 
 Most often, you'll be an environment where you get to choose your own
 text editor. However, in some (i.e., confidential) computing
@@ -209,9 +188,6 @@ means the "control" key and =M= means the alt/option key.
   and hit C-w to cut (kill) or M-w to copy. Paste using C-y (yank).
 
 *** Multiple "windows"
-    :PROPERTIES:
-    :CUSTOM_ID: multiple-windows
-    :END:
 
 [[https://www.gnu.org/software/screen/manual/][Screen]] is "a
 full-screen window manager that multiplexes a physical terminal between
@@ -220,9 +196,6 @@ you want, e.g., to run Stata interactively in the bottom half of your
 screen while working on your do file in a text editor in the top half.
 
 *** Data compression
-    :PROPERTIES:
-    :CUSTOM_ID: data-compression
-    :END:
 
 In macOS, using the Finder to compress files produces hidden files that
 are useless to non-Mac users. [fn:7] In addition, the Finder does not
@@ -242,9 +215,6 @@ saved file without storing the directories. In zip utility, it can be
 done using option =-j= to junk the paths.
 
 *** SLURM (Simple Linux Utility for Resource Management)
-    :PROPERTIES:
-    :CUSTOM_ID: slurm-simple-linux-utility-for-resource-management
-    :END:
 
 Read the
 [[https://rcc.uchicago.edu/docs/using-midway/index.html#batch-jobs][RCC
@@ -298,9 +268,6 @@ almost all the relevant commands you might need.
   service units.
 
 *** Jumping between MacOS GUI and Terminal
-    :PROPERTIES:
-    :CUSTOM_ID: jumping-between-macos-gui-and-terminal
-    :END:
 
 A few tips if you're using Terminal on your Mac but not a 100%
 command-line ninja:
@@ -317,9 +284,6 @@ command-line ninja:
   Florian Oswald]])
 
 *** Other resources
-    :PROPERTIES:
-    :CUSTOM_ID: other-resources
-    :END:
 
 - [[https://unix.stackexchange.com/questions/6/what-are-your-favorite-command-line-features-or-tricks]]
 
@@ -330,9 +294,6 @@ command-line ninja:
   Workshops and Training]]
 
 ** Aesthetics and visualization
-   :PROPERTIES:
-   :CUSTOM_ID: aesthetics-and-visualization
-   :END:
 
 These are Jonathan's standards, and he's willing to argue for them.
 
@@ -384,9 +345,6 @@ guidelines:
   that is too large.
 
 ** Manuscript preparation
-   :PROPERTIES:
-   :CUSTOM_ID: manuscript-preparation
-   :END:
 
 Before distributing a draft, use automated tools to validate the text.
 Within =paper/reviewing=, there is a Makefile that
@@ -413,16 +371,10 @@ Within =paper/reviewing=, there is a Makefile that
   [[https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html][JDK]].
 
 ** Notes on Julia
-   :PROPERTIES:
-   :CUSTOM_ID: notes-on-julia
-   :END:
 
 Jonathan prefers Julia to Matlab.
 
 **** Julia resources
-     :PROPERTIES:
-     :CUSTOM_ID: julia-resources
-     :END:
 
 Jonathan learned Julia by starting with the
 [[https://lectures.quantecon.org/jl/index_learning_julia.html][QuantEcon
@@ -467,9 +419,6 @@ List of very useful packages:
   analytical expressions of gradients and hessians)
 
 **** Notes on using Julia on UChicago's Midway computing cluster
-     :PROPERTIES:
-     :CUSTOM_ID: notes-on-using-julia-on-uchicagos-midway-computing-cluster
-     :END:
 
 - You cannot connect to the external internet from Midway's compute
   nodes. Julia's packages are pulled from Github, so you must install
@@ -481,9 +430,6 @@ List of very useful packages:
   commands once) on a login node before moving to the compute nodes.
 
 **** Notes on managing package dependencies in Julia code
-     :PROPERTIES:
-     :CUSTOM_ID: notes-on-managing-package-dependencies-in-julia-code
-     :END:
 
 Running Julia code will involve packages. Here's how we manage them in
 our repositories.
@@ -537,9 +483,6 @@ our repositories.
   folder.
 
 ** Notes on Stata
-   :PROPERTIES:
-   :CUSTOM_ID: notes-on-stata
-   :END:
 
 Stata usage among older economists may just reflect path dependence. It
 has a number of shortcomings, such as no proper package mangagement.
@@ -547,9 +490,6 @@ Beware of dumb [[https://ifs.org.uk/docs/stata_gotchasJan2014.pdf][Stata
 gotchas]].
 
 **** Command-line execution
-     :PROPERTIES:
-     :CUSTOM_ID: command-line-execution
-     :END:
 
 For old versions (before Stata 16), a few Stata commands only work in
 "interactive" mode and not when Stata is invoked at the command line.
@@ -562,9 +502,6 @@ For old versions (before Stata 16), a few Stata commands only work in
   We usually choose eps format.
 
 **** Temporary files
-     :PROPERTIES:
-     :CUSTOM_ID: temporary-files
-     :END:
 
 Stata loads at most one dataset at a time, thus opening a dataset will
 cause Stata to discard the dataset that is currently in memory. This
@@ -584,9 +521,6 @@ Here is a trivial example
 #+END_EXAMPLE
 
 **** Evaluating inequalities
-     :PROPERTIES:
-     :CUSTOM_ID: evaluating-inequalities
-     :END:
 
 In Stata, missing numeric observations take the value of positive
 infinity. Thus, when evaluating inequalities, $.>X$ is true for any $X$.
@@ -604,9 +538,6 @@ or if x1 is missing. By contrast, the second command will set positive2
 to true only if x1 is non-negative and non-missing.
 
 ** Running Windows
-   :PROPERTIES:
-   :CUSTOM_ID: running-windows
-   :END:
 
 If scientific computing lives at the Linux command line, then being a
 Windows users can be tricky. The two parts of our workflow that are most
@@ -619,88 +550,6 @@ Linux (WSL). Here are instructions:
 Ubuntu on WSL2 on Windows 10]]. You will need to install the Linux
 versions of all applications, such as R, LaTeX, and Stata. This is
 genuine Ubuntu; it will not invoke your Windows executables.
-
-** Getting started
-   :PROPERTIES:
-   :CUSTOM_ID: getting-started
-   :END:
-
-If you just joined our team, welcome. A few suggestions about getting
-started:
-
-- Be prepared to get stumped and make mistakes. Ask the coauthors and
-  RAs for help. We've all been there. Do not struggle alone in silence.
-
-- An existing project is a trove of material demonstrating how we work
-  in practice. Ask a coauthor to add you to a repository so that you can
-  read through others' pull request reviews.
-
-- Some RAs think mastering command-line Git is better than using a GUI
-  app: "using the command line for Git forces you to know and understand
-  the Git commands you issue."
-
-- An existing project is a trove of material demonstrating how we work
-  in practice. Read existing Makefiles to learn how Make works.
-
-- ChatGPT is very good at both explaining shell scripts and composing
-  new ones based on precise instructions. ChatGPT is a tool that you
-  should leverage. You are responsible for your outputs.
-
-- Try to apply our computing tools and workflow to research substance
-  that you've already mastered. Were you an RA? Did you write a thesis?
-  Take that data and code and get it on GitHub, take your Word document
-  and write it in LaTeX, write a Makefile to replace your =master.R=,
-  and so forth.
-
-- We hope that one of your first assigned tasks will be "refactoring"
-  code (improving code without creating new functionality). Because the
-  existing code already has valid inputs and outputs, this assignment
-  will provide a complete description of the pre-requisites and a clear
-  benchmark by which your work will be evaluated. Look for the
-  "refactoring/rewriting" label on GitHub issues.
-
-- We don't do [[https://en.wikipedia.org/wiki/Pair_programming][pair
-  programming]], but you should aim to work on code live in front of
-  other team members during your early weeks. They'll notice shortcuts
-  and tools you're failing to deploy as you work.
-
-[fn:1] I owe this strategy to Patrick Ball's principled data processing
-       presentation. See
-       [[https://www.youtube.com/watch?v=ZSunU9GQdcI&t=28m00s][28:00-35:20]]
-       of his talk.
-
-[fn:2] The =dot= command requires
-       [[https://www.graphviz.org/][graphviz]]. This is likely installed
-       already on your Linux system; on OS X, type
-       =brew install graphviz= if you have use the Homebrew package
-       manager.
-
-[fn:3] Type =help creturn= in Stata for exhaustive documentation of the
-       available arguments.
-
-[fn:4] Please refer to this
-       [[https://stackoverflow.com/questions/43767866/slurm-srun-vs-sbatch-and-their-parameters][stackoverflow
-       post]] for details on the differences between =sbatch= and
-       =srun=. According to the SLURM documentation, "=srun= is used to
-       submit a job for execution in real time", while "=sbatch= is used
-       to submit a job script for later execution." In essence, =srun=
-       is interactive and blocking (output are in your terminal ,and you
-       can't do anything in the terminal until =srun= is finished),
-       while =sbatch= is batch processing and non-blocking (outputs are
-       redirected to other files and, without the =-W= flag, you can run
-       other command while =sbatch= is running).
-
-[fn:5] Some of my coauthors have had poor experiences using SourceTree
-       on their Windows machines.
-
-[fn:6] Git Basics
-       [[https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes#_pushing_remotes][2.5]]
-       on =git push=: "This command works only if you cloned from a
-       server to which you have write access and if nobody has pushed in
-       the meantime. If you and someone else clone at the same time and
-       they push upstream and then you push upstream, your push will
-       rightly be rejected. You'll have to fetch their work first and
-       incorporate it into yours before you'll be allowed to push."
 
 [fn:7] For details, see
        [[https://perishablepress.com/remove-macosx-ds-store-zip-files-mac/]].

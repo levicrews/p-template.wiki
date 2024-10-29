@@ -21,9 +21,6 @@ back to read the
 tutorial]]" from UChicago's Open Source Macroeconomics Laboratory.
 
 ** Online hosting services and a GUI client
-    :PROPERTIES:
-    :CUSTOM_ID: online-hosting-services-and-a-gui-client
-    :END:
 
 Don't confuse Git and GitHub. Git is free, open-source software.
 [[http://www.github.com][GitHub]],
@@ -42,9 +39,6 @@ SourceTree is by Atlassian, the folks also behind BitBucket. You can
 the app to]] pull, commit, push, diff, etc.
 
 ** Clone the remote repo
-    :PROPERTIES:
-    :CUSTOM_ID: clone-the-remote-repo
-    :END:
 
 If you want to create a local development clone of an existing repo,
 give the =git clone= command a repository URL to create a copy of the
@@ -75,9 +69,6 @@ simply by opening the SourceTree app and following
 instructions]].
 
 *** Pull and push
-     :PROPERTIES:
-     :CUSTOM_ID: pull-and-push
-     :END:
 
 Two commands, *git pull* and *git push*, allow us to sync the local repo
 and remote repo. You "pull" commits from the remote repo down to your
@@ -108,9 +99,6 @@ push after you commit.
 #+END_SRC
 
 *** Branching and merging
-     :PROPERTIES:
-     :CUSTOM_ID: branching-and-merging
-     :END:
 
 A branch is series of commits that can be distinguished from another
 collection of commits. Branches allow you to make commits without
@@ -180,3 +168,15 @@ a new one. As a result, you might be unable to push your commit due to a
 latest commit on a repository. To find a solution, read
 [[https://happygitwithr.com/pull-tricky.html][Chapter 28 Pull, but you
 have local work]].
+
+[fn:5] Some of my coauthors have had poor experiences using SourceTree
+       on their Windows machines.
+
+[fn:6] Git Basics
+       [[https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes#_pushing_remotes][2.5]]
+       on =git push=: "This command works only if you cloned from a
+       server to which you have write access and if nobody has pushed in
+       the meantime. If you and someone else clone at the same time and
+       they push upstream and then you push upstream, your push will
+       rightly be rejected. You'll have to fetch their work first and
+       incorporate it into yours before you'll be allowed to push."

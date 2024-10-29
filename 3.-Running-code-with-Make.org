@@ -19,9 +19,6 @@ are language-agnostic: if you can type it at the shell prompt, =make=
 can execute it.
 
 ** Learn Make
-    :PROPERTIES:
-    :CUSTOM_ID: learn-make
-    :END:
 
 The [[https://www.youtube.com/watch?v=_Ms1Z4xfqv4][first fifteen
 minutes]] of
@@ -43,9 +40,6 @@ I suggest reading them:
   Reproducible Data Analysis]]
 
 ** Some simple examples of Makefiles
-    :PROPERTIES:
-    :CUSTOM_ID: some_simple_examples_of_makefiles
-    :END:
 
 The =Makefile= in the =logbook= folder is a simple example. It compiles
 this PDF if =logbook.tex= or one of the elements of =$(logbookentries)=
@@ -141,9 +135,6 @@ assumes the Makefile in =LODES_downloaddata= task has a rule to build
 =../output/<target name>=.
 
 ** Notes on writing Makefiles
-    :PROPERTIES:
-    :CUSTOM_ID: notes-on-writing-makefiles
-    :END:
 
 An important reminder: Each line in the recipe must start with a tab.
 See
@@ -252,9 +243,6 @@ one cannot assume Make 4.3 will be available on most boxes (e.g.,
 Midway2 is running GNU Make 3.82).
 
 ** Reduce redundancies using pattern rules
-    :PROPERTIES:
-    :CUSTOM_ID: reduce-redundancies-using-pattern-rules
-    :END:
 
 Minimizing redundancies lowers future maintenance costs and makes it
 easier to scale up. Fortunately, Makefile has
@@ -356,9 +344,6 @@ pattern rule will not match it. You would need to add that filename to
 the list preceding the colon before =%.csv=.
 
 ** Running Make
-    :PROPERTIES:
-    :CUSTOM_ID: running-make
-    :END:
 
 When invoking Make, the following options are often relevant:
 
@@ -405,3 +390,5 @@ a job scheduler:
   =-W= or =–wait=.
 
 - I am not sure about the best practice for the Torque scheduler.
+
+[fn:4] Please refer to this [[https://stackoverflow.com/questions/43767866/slurm-srun-vs-sbatch-and-their-parameters][stackoverflow post]] for details on the differences between =sbatch= and =srun=. According to the SLURM documentation, "=srun= is used to submit a job for execution in real time", while "=sbatch= is used to submit a job script for later execution." In essence, =srun= is interactive and blocking (output are in your terminal ,and you can't do anything in the terminal until =srun= is finished), while =sbatch= is batch processing and non-blocking (outputs are redirected to other files and, without the =-W= flag, you can run other command while =sbatch= is running).

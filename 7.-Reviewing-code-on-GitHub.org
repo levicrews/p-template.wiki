@@ -5,9 +5,6 @@ persists without cluttering up active code. Another is that threaded
 conversations are much cleaner than writing back-and-forth within code.
 
 ** Code review process
-    :PROPERTIES:
-    :CUSTOM_ID: code_review_process
-    :END:
 
 Given a task, the default process for writing code and submitting it for
 review is the following:
@@ -74,17 +71,11 @@ and efficiency. Consult the logbook entry on writing code
 ([[#sec:writing-code][[sec:writing-code]]]) for our style preferences.
 
 ** Notes on the process
-    :PROPERTIES:
-    :CUSTOM_ID: notes-on-the-process
-    :END:
 
 These notes are for the assignee, but the reviewer should also be
 checking for compliance with these guidelines.
 
 *** Commit data reports
-     :PROPERTIES:
-     :CUSTOM_ID: commit-data-reports
-     :END:
 
 We have tools in place to generate reports that summarize the
 characteristics of datasets. In Stata, datasets should be saved using
@@ -104,9 +95,6 @@ the reports for all datasets that you have created or modified before
 submitting a pull request.
 
 *** Avoid large pull requests if possible
-     :PROPERTIES:
-     :CUSTOM_ID: avoid-large-pull-requests-if-possible
-     :END:
 
 Similar to the rule that more commits are better than fewer commits, it
 is better to have modest-sized pull requests at higher frequency than
@@ -119,9 +107,6 @@ and pull requests are designed to make a single change and to process
 the set of changes related to a single task, respectively.
 
 *** Wait for approval before merging into main
-     :PROPERTIES:
-     :CUSTOM_ID: wait-for-approval-before-merging-into-main
-     :END:
 
 Sometimes it makes sense to have multiple reviewers for a pull request.
 For example, in a pull request that adjusts content within the paper,
@@ -129,9 +114,6 @@ the authors will likely all want to sign off on the changes. You should
 wait for the reviewers' consensus approval before merging into main.
 
 *** Resolve merge conflicts
-     :PROPERTIES:
-     :CUSTOM_ID: resolve-merge-conflicts
-     :END:
 
 During this process, you may be told that there are merge conflicts
 between your branch and main that must be addressed before the pull
@@ -150,9 +132,6 @@ to assist in resolving merge conflicts. See here for VS Code's
 conflict resolution interface]].
 
 *** Handle untracked files
-     :PROPERTIES:
-     :CUSTOM_ID: handle-untracked-files
-     :END:
 
 =git status= informs you of any untracked files sitting on your branch.
 Untracked files should be committed if you want to include them in the
@@ -167,9 +146,6 @@ files with =git clean=. Run =git clean -n= to see what files will be
 deleted, and then run =git clean -f= to delete them.
 
 *** Add packages to setup_environment
-     :PROPERTIES:
-     :CUSTOM_ID: add-packages-to-setup_environment
-     :END:
 
 If you use a package in Stata, R, Python, or Julia, you should add it to
 the appropriate =setup_environment= file before submitting a pull
@@ -177,17 +153,11 @@ request. This ensures that the code will run on other machines when
 proper setup instructions are followed.
 
 ** Commenting on commits
-    :PROPERTIES:
-    :CUSTOM_ID: commenting-on-commits
-    :END:
 
 The screenshots in these examples show BitBucket, a service similar to
 GitHub.
 
 *** Comment on a file
-     :PROPERTIES:
-     :CUSTOM_ID: comment-on-a-file
-     :END:
 
 Jonathan wrote two comments about data visualization on commit
 =abf9191=. Scrolling through the commit webpage, Jonathan clicks on
@@ -200,9 +170,6 @@ Ningyin can reply to the comment to ask for clarification, and Jonathan
 can link to this commit comment when assigning tasks.
 
 *** Comment on a line
-     :PROPERTIES:
-     :CUSTOM_ID: comment-on-a-line
-     :END:
 
 You can also write comments on individual lines of a file. Jonathan
 spotted a "force" option on line 99 of =code/gen_census_data.do= and
@@ -213,9 +180,6 @@ highlighting.
 [[figures/BitBucket_screenshot_commenting2.png]]
 
 ** Submit a GitHub pull request review
-    :PROPERTIES:
-    :CUSTOM_ID: submit-a-github-pull-request-review
-    :END:
 
 When making your first comment, select the "Start a review" option to
 initiate a review. You can track the files that you have reviewed by
