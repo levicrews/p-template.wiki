@@ -1,5 +1,3 @@
-* Potpourri
-
 ** Unix/Linux shell commands
    :PROPERTIES:
    :CUSTOM_ID: unixlinux-shell-commands

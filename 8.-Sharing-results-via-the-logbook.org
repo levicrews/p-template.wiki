@@ -1,5 +1,3 @@
-* Sharing results via the logbook
-
 This logbook is where we document the research project. It can present
 preliminary results, sketch empirical specifications, etc. There are
 separate chapters for research infrastructure, call notes, and research

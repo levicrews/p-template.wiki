@@ -1,5 +1,3 @@
-* Tracking code with Git
-
 This section introduces the idea of version control and applies it to a
 single-machine user. (This is sufficient for applying version control to
 confidential-data settings where you only work on one server.) A later

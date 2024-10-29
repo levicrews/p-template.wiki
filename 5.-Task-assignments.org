@@ -1,5 +1,3 @@
-* Task assignments
-
 You need a project management tool to assign tasks, impose deadlines,
 and track progress. We use issue trackers on GitHub (or GitLab or
 BitBucket). (Previously, I used [[https://asana.com][Asana]].) An issue
