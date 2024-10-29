@@ -1,0 +1,183 @@
+* Writing code
+
+This section is for us to agree upon best practices in coding. It's
+light at the moment.
+
+** Language-free coding principles
+    :PROPERTIES:
+    :CUSTOM_ID: language-free-coding-principles
+    :END:
+
+*** Other people's principles
+     :PROPERTIES:
+     :CUSTOM_ID: other-peoples-principles
+     :END:
+
+- See chapter 6, chapter 7, and appendix A of Gentzkow and Shapiro's
+  [[https://web.stanford.edu/~gentzkow/research/CodeAndData.pdf][Code
+  and Data for the Social Sciences: A Practitioner's Guide]].
+
+- QuantEcon's
+  "[[https://julia.quantecon.org/getting_started_julia/introduction_to_types.html#A-Digression-on-Style-and-Naming][A
+  Digression on Style and Naming]]". Read their comments on the
+  following:
+
+  - Code is read many more times than it is written
+
+  - Write code to be read in the future, not today
+
+  - Excess comments in code can make code harder to read
+
+  - Maintain the correspondence between the whiteboard math and the code
+
+*** Cleaning data
+     :PROPERTIES:
+     :CUSTOM_ID: cleaning-data
+     :END:
+
+I agree with
+[[https://web.stanford.edu/~gentzkow/research/CodeAndData.xhtml][Gentzkow
+and Shapiro]] that you should keep data in normalized files as long as
+possible.
+
+#+BEGIN_QUOTE
+  First, store your raw data in normalized files that preserve the
+  information in the original data source and follows the rules above.
+  Don't worry about how you plan to use the data. Rather, imagine that
+  you are preparing the data for release to a broad group of users with
+  differing needs. Do this because you, yourself, are likely to want to
+  use the data in ways you do not currently anticipate.
+#+END_QUOTE
+
+*** Do not hardcode values
+     :PROPERTIES:
+     :CUSTOM_ID: do-not-hardcode-values
+     :END:
+
+While I haven't fully embraced the
+[[https://en.wikipedia.org/wiki/Functional_programming][functional
+programming paradigm]], I do think that it is a mistake to use global
+variables or to hardcode values within functions. See Patrick Ball's
+[[https://www.youtube.com/watch?v=ZSunU9GQdcI&t=36m43s][argument]] and
+page 28 of Gentzkow and Shapiro's
+[[https://web.stanford.edu/~gentzkow/research/CodeAndData.pdf][Code and
+Data]].
+
+For example, sample selection decisions are arguments. Constants do not
+belong inside functions. Name them once, impose the value/criterion
+once, and then refer to that repeatedly within your function.
+[[http://yaml.org/][YAML]] is a good format for constants.
+
+** Sharing code across machines
+    :PROPERTIES:
+    :CUSTOM_ID: sharing-code-across-machines
+    :END:
+
+We almost always want to run code on multiple machines. Absolute file
+paths are problematic for shared code, because =/Users/jdingel/= is not
+a valid path for almost every computer on earth. Here are two possible
+means of making shared code run on many machines:
+
+1. Set absolute file paths with conditional statements.
+
+2. Use only relative file paths.
+
+I strongly prefer the latter.
+
+*** Conditional absolute file paths
+     :PROPERTIES:
+     :CUSTOM_ID: conditional-absolute-file-paths
+     :END:
+
+Conditional absolute file paths exploit environmental variables to
+identify the machine and then set absolute file paths based on that. For
+example, in Linux there is an environmental variable called =$USER= at
+the shell command line. Similarly, elements of Stata's c-class, such as
+=‘c(pwd)’= and =‘c(hostname)’=, can be used to identify a machine and
+then run user-specific programs that set global variable to
+user-specific values.[fn:3] Here is a brief example in Stata.
+
+#+BEGIN_EXAMPLE
+    if "`c(os)'"=="Unix" & regexm("`c(hostname)'","midway")==1 {
+    	display "Running on RCC Midway server"
+    	global root "/project/xxx/xxxyyy/xyz_repo"
+    }
+#+END_EXAMPLE
+
+*** Relative file paths
+     :PROPERTIES:
+     :CUSTOM_ID: relative-file-paths
+     :END:
+
+Relative file paths work on any machine because they are relative. In
+Jonathan's opinion, this is generally preferable. It means that code can
+be cloned onto a new machine by any user and run immediately without
+having to write new user-specific code. See
+[[https://github.com/jdingel/DavisDingelMonrasMorales]] for an example
+of a repository that only uses relative paths.
+
+[[https://help.github.com/articles/about-readmes/#relative-links-and-image-paths-in-readme-files][GitHub]]
+agrees: "Relative links are easier for users who clone your repository.
+Absolute links may not work in clones of your repository - we recommend
+using relative links to refer to other files within your repository."
+
+*** Package management
+     :PROPERTIES:
+     :CUSTOM_ID: package-management
+     :END:
+
+Package dependencies should be identified by =requirements.txt=
+(Python), =Manifest.toml= (Julia), and so forth. Stata lacks a built-in
+package-dependency management tool. I just write a do file that installs
+all the packages, but there is no official requirements/manifest file.
+My understanding is that R doesn't do package management properly
+natively. I think you want something like “packrat", but I have never
+used this myself.
+
+These requirements should be committed to the repo so that anyone
+cloning the repo on a new machine has everything they need defined. This
+is also
+[[https://aeadataeditor.github.io/aea-de-guidance/preparing-for-data-deposit.html][AEA
+journal policy]]: "packages/modules/etc. ... provide a setup program to
+install these (not manual instructions)."
+
+I tend to write package-installation scripts in a distinct task that
+covers all packages used in the project. The best reason to concentrate
+everything in one task is that oftentimes package installation requires
+internet access: on RCC, login nodes can touch the external internet,
+while compute nodes cannot.
+
+** Limit lines to at most 100 characters
+    :PROPERTIES:
+    :CUSTOM_ID: limit-lines-to-at-most-100-characters
+    :END:
+
+Files should have lines no longer than 100 characters in length. This is
+true both for code and TeX. The commands =diff= and =git diff= report
+lines that differ between files/commits. Really long lines of code
+therefore can be a nightmare, since one may have to scroll quite far to
+spot a change. This is really painful if a line is actually a full
+paragraph of text. Writing each new sentence on a separate line makes it
+much easier to view changesets.
+
+See
+[[https://en.wikibooks.org/wiki/LaTeX/Collaborative_Writing_of_LaTeX_Documents#Subversion_really_makes_the_difference][Directives
+for using LaTeX with version control systems]]
+
+- Do not change line breaks without good reason.
+
+- Turn off automatic line wrapping of your LaTeX editor.
+
+- Start each new sentence in a new line.
+
+- Split long sentences into several lines so that each line has at most
+  about 80 characters.
+
+- Verify that your code can be compiled flawlessly before committing
+  your modifications to the repository.
+
+- Use diff to critically review your modifications before committing
+  them to the repository.
+
+- Add a meaningful and descriptive comment when committing your
+  modifications to the repository.
