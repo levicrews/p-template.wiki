@@ -1,0 +1,1 @@
+Adapted by [[Levi Crews][https://www.levicrews.com/]] from the [[project template][https://github.com/jdingel/projecttemplate]] by [[Jonathan Dingel][http://www.jdingel.com/]].
