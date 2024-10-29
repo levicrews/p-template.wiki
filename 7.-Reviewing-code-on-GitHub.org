@@ -1,5 +1,3 @@
-* Reviewing code on GitHub
-
 GitHub offers a bunch of browser-based tools supporting code review and
 comments. Jonathan much prefers this method of providing feedback over
 writing comments in files. One merit is that the history of feedback
