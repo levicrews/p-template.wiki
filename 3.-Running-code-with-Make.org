@@ -1,5 +1,3 @@
-* Running code with Make
-
 Projects consist of tasks that depend on each other. If an upstream task
 changes, downstream tasks ought to be re-run using that new input. This
 is easy to do by hand when your project has a small number of tasks.
