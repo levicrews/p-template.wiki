@@ -1,5 +1,3 @@
-* Writing code
-
 This section is for us to agree upon best practices in coding. It's
 light at the moment.
 
