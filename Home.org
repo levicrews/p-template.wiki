@@ -230,7 +230,7 @@ Following from our previous example:
 
 This produces a directed graph (and your project best be acyclic).
 
-[[./figures/tasks_flow_graph_trivialexample.png]]
+[[figures/tasks_flow_graph_trivialexample.png]]
 
 While in this case the flow chart is trivial, a real project will have a
 much more complicated structure that you can't remember. See our
@@ -1153,7 +1153,7 @@ Asana is organized into tasks, projects, and teams. Tasks are the basic
 unit of work in Asana, projects are lists of tasks, and teams are groups
 of people that work together on tasks and projects.
 
-[[./figures/asana_screenshot1.png]]
+[[figures/asana_screenshot1.png]]
 
 In this screenshot, you see a list of projects in the left column of the
 ENSO workspace. We're on the "Presentation" project right now, looking
@@ -1167,7 +1167,7 @@ To better organize projects, you can divide tasks into "sections". To
 create a section, just create a new task within a project and end the
 task name with a colon.
 
-[[./figures/asana_screenshot2.png]]
+[[figures/asana_screenshot2.png]]
 
 There is a comment thread associated with each task. Asana conveniently
 records discussions that are categorized by task and searchable. Kyle
@@ -1260,11 +1260,11 @@ Here's another example, this time cloning a private repository hosted by
 BitBucket. Log in to Bitbucket.org and go to the =beacensus= repository
 page: [[https://bitbucket.org/jdingel/beacensus]]. On the repository
 page, click the
-[[./figures/BitBucket_screeshot_cloneinsourcetree2.png]] button
+[[figures/BitBucket_screeshot_cloneinsourcetree2.png]] button
 and you'll be prompted to clone the repository to your own machine using
 the SourceTree application.
 
-[[./figures/BitBucket_screeshot_cloneinsourcetree1.png]]
+[[figures/BitBucket_screeshot_cloneinsourcetree1.png]]
 
 Name the folder on your machine, and a copy of all the files in the
 remote repository will be cloned to your local repository.
@@ -1582,7 +1582,7 @@ Jonathan wrote two comments about data visualization on commit
 "comment" for =output/figures/summarystats/device_byzip.eps= and says
 the following:
 
-[[./figures/BitBucket_screenshot_commenting1.png]]
+[[figures/BitBucket_screenshot_commenting1.png]]
 
 Ningyin can reply to the comment to ask for clarification, and Jonathan
 can link to this commit comment when assigning tasks.
@@ -1598,7 +1598,7 @@ wrote a comment seeking clarification. He embeds his code suggestion as
 part of the comment, complete with language-specific syntax
 highlighting.
 
-[[./figures/BitBucket_screenshot_commenting2.png]]
+[[figures/BitBucket_screenshot_commenting2.png]]
 
 *** Submit a GitHub pull request review
     :PROPERTIES:
