@@ -1,0 +1,708 @@
+* Potpourri
+
+** Unix/Linux shell commands
+   :PROPERTIES:
+   :CUSTOM_ID: unixlinux-shell-commands
+   :END:
+
+[entry:unixshelltips]
+
+This section documents basic Unix/Linux shell commands and then some
+clever combinations for tasks we often encounter during research. At the
+command line, type =man <<command>>= to get the
+[[https://en.wikipedia.org/wiki/Man_page][manual page]] for
+=<<comand>>=.
+
+*** Mac OS X is Unix and POSIX-compliant, not GNU/Linux
+    :PROPERTIES:
+    :CUSTOM_ID: mac-os-x-is-unix-and-posix-compliant-not-gnulinux
+    :END:
+
+Mac OS X is based on the Darwin operating system, which is based on BSD.
+It [[https://www.opengroup.org/openbrand/register/apple.htm][counts as
+UNIX]] and is POSIX-compliant. But it is not GNU/Linux. You will
+therefore run into annoying differences when trying to use some
+utilities, mostly when you see a solution on StackExchange that works on
+GNU/Linux but doesn't work on Mac OS X. Here's a short list:
+
+- =tree= not available in OS X by default, please run
+  =brew install tree= to install it via Homebrew.
+
+- =cut= lacks the complement option in OS X
+
+- =wc= lacks the =-L, –max-line-length= option available in
+  [[https://linux.die.net/man/1/wc][Linux]].
+
+- Unfortunately, =sed= differs considerably between GNU and OS X.
+
+  - The =-i= option syntax
+    [[https://stackoverflow.com/questions/2320564/i-need-my-sed-i-command-for-in-place-editing-to-work-with-both-gnu-sed-and-bsd][differs]]
+    between GNU and OS X
+
+  - GNU sed
+    [[https://unix.stackexchange.com/questions/13711/differences-between-sed-on-mac-osx-and-other-standard-sed][supports]]
+    =\|=, =\+=, and =\?= in regular expressions but OS X (and POSIX)
+    don't.
+
+  - Other warnings
+    ([[https://unix.stackexchange.com/a/131940][1]],[[https://stackoverflow.com/questions/1227174/sed-on-os-x-cant-seem-to-use-in-regexps][2]]),
+    like the =-e= flag will give you extended regular expressions in OS
+    X but isn't really compatible with Linux.
+
+*** Navigating the file system
+    :PROPERTIES:
+    :CUSTOM_ID: navigating-the-file-system
+    :END:
+
+- =pwd=: identify the "present working directory"
+
+- =cd=: "change directory" to the named destination (e.g.,
+  =cd <<destination>>=)
+
+- =ls -lht=: lists the current directory's contents. The =-lht= options
+  list the files in detail, with human-readable file sizes, ordered by
+  time last modified.
+
+- [[https://en.wikipedia.org/wiki/Command-line_completion][tab
+  completion]]: You do not have to type a complete filename. Starting
+  typing the file name and hit the =tab= key. Commands with long or
+  difficult to spell filenames can be entered by typing the first few
+  characters and pressing a completion key, which completes the command
+  or filename.
+
+- To recall a command from your
+  [[https://www.howtogeek.com/howto/44997/how-to-use-bash-history-to-improve-your-command-line-productivity/][history]],
+  type =ctrl-R= to search and type a fragment of the command
+
+- hashtag comments: comments in the shell are set off by =#=. add a
+  comment to your command to tag it for easier retrieval via search in
+  the future
+
+- copy files using =cp=, move files using =mv=
+
+- copy files across different servers using
+  [[https://kb.iu.edu/d/agye][scp]]
+
+*** Navigating text
+    :PROPERTIES:
+    :CUSTOM_ID: navigating-text
+    :END:
+
+- =ctrl-A= jumps to beginning of line
+
+- =ctrl-E= jumps to end of line
+
+- =ctrl-K= kills content (cuts) from cursor to end of line
+
+- =ctrl-U= kills content (cuts) from cursor to beginning of line
+
+*** Piping and writing to file
+    :PROPERTIES:
+    :CUSTOM_ID: piping-and-writing-to-file
+    :END:
+
+A [[https://en.wikipedia.org/wiki/Pipeline_(Unix)][pipeline]] is a
+sequence of processes chained together by their standard streams, so
+that the output of each process feeds directly as input to the next one.
+Pipe using =|=.
+
+To write output to a file, use =>=. This overwrites the file if it
+already exists. Use =>>= to append to an existing file.
+
+- parse a directory listing using =grep=: the command
+
+  #+BEGIN_EXAMPLE
+      ls -l | grep 'key'
+  #+END_EXAMPLE
+
+  will output the directory listing and select only the lines containing
+  the phrase "key"
+
+- write hello world to a file:
+
+  #+BEGIN_EXAMPLE
+      echo 'hello world' > file.txt
+  #+END_EXAMPLE
+
+- look for missing files in a numbered sequence:
+
+  #+BEGIN_EXAMPLE
+      		  ls ../output/isoindices_{1..500}.dta > /dev/null
+
+  #+END_EXAMPLE
+
+  This returns only the files that are not found in that
+  [[http://www.thelinuxrain.com/articles/building-sequences-of-numbers-on-the-command-line][sequence]].
+  (the null device is a device file that discards all data written to it
+  but reports that the write operation succeeded)
+
+*** Text processing
+    :PROPERTIES:
+    :CUSTOM_ID: text-processing
+    :END:
+
+- =cat=: Reads files sequentially, writing them to standard output. The
+  name is derived from its function to concatenate files. At the command
+  line, think of this as "print the file".
+
+- =head -n <filename>= outputs the first =n= lines of the file. the
+  default is ten lines
+
+- =tail -n <filename>= outputs the last =n= lines of the file. the
+  default is ten lines
+
+- =grep=: returns all lines of a file matching a specified expression
+  (use =-v= option to return all lines not containing the expression)
+
+  - how to
+    [[https://stackoverflow.com/questions/29465612/how-to-detect-invalid-utf8-unicode-binary-in-a-text-file][detect
+    invalid utf8]] unicode/binary in a text file:
+    =grep -axv ’.*’ file.txt=
+
+- =sed=: stream editor with many functions; I mostly use it to
+  substitute one expression for another
+
+- =tr=: change or delete characters. It is useful for changing filenames
+  (e.g. deleting whitespace).
+
+- =awk=: find and replace text, print columns, a number of other text
+  editing functions
+
+  - [[https://developer.ibm.com/tutorials/l-awk1/][An intro to the great
+    language with the strange name]] (Daniel Robbins, 1 Dec 2000)
+
+  - [[https://gregable.com/2010/09/why-you-should-know-just-little-awk.html][Why
+    you should learn just a little Awk]] (Greg Grothaus, 29 Sep 2010)
+
+- =paste=: horizontally concatenate files with equal number of lines
+
+Combine these well and you get something like
+"[[https://adamdrake.com/command-line-tools-can-be-235x-faster-than-your-hadoop-cluster.html][Command-line
+Tools can be 235x Faster than your Hadoop Cluster]]".
+
+*** Emacs
+    :PROPERTIES:
+    :CUSTOM_ID: emacs
+    :END:
+
+Most often, you'll be an environment where you get to choose your own
+text editor. However, in some (i.e., confidential) computing
+environments, you will not be free to install arbitrary software. Emacs
+will typically be installed everywhere, so it it worth knowing some
+basic info.
+
+[[https://en.wikipedia.org/wiki/Emacs][Emacs]] is a family of text
+editors, dating to the 1970s, that is "the extensible, customizable,
+self-documenting, real-time display editor." But there's a learning
+curve. Even [[https://www.gnu.org/software/emacs/tour/][the
+introductions]] can be overwhelming.
+
+With regard to Emacs
+[[https://www.emacswiki.org/emacs/EmacsKeyNotation][key notation]], =C=
+means the "control" key and =M= means the alt/option key.
+
+- Quitting/exiting: =C-x C-c=
+
+- Saving: =C-x C-s=
+
+- [[https://www.emacswiki.org/emacs/CopyAndPaste][Copy and paste]]: The
+  selected region is where your cursor is relative to where you set a
+  mark. Set a mark with C-space. Then move your cursor to end of region
+  and hit C-w to cut (kill) or M-w to copy. Paste using C-y (yank).
+
+*** Multiple "windows"
+    :PROPERTIES:
+    :CUSTOM_ID: multiple-windows
+    :END:
+
+[[https://www.gnu.org/software/screen/manual/][Screen]] is "a
+full-screen window manager that multiplexes a physical terminal between
+several processes, typically interactive shells." Consider using this if
+you want, e.g., to run Stata interactively in the bottom half of your
+screen while working on your do file in a text editor in the top half.
+
+*** Data compression
+    :PROPERTIES:
+    :CUSTOM_ID: data-compression
+    :END:
+
+In macOS, using the Finder to compress files produces hidden files that
+are useless to non-Mac users. [fn:7] In addition, the Finder does not
+use the ZIP64 extension to compress files what may make large ZIP files
+unreadable by other machines. To avoid these issues, compress data by
+using the Terminal command line instead of the Finder. The following
+Unix utilities are available to compress or decompress data:
+
+- =tar= for tar archive format
+
+- =zip= for zip archive format.
+
+- =gzip= for gz archive format.
+
+When compresing files, it might be also useful to store the names of
+saved file without storing the directories. In zip utility, it can be
+done using option =-j= to junk the paths.
+
+*** SLURM (Simple Linux Utility for Resource Management)
+    :PROPERTIES:
+    :CUSTOM_ID: slurm-simple-linux-utility-for-resource-management
+    :END:
+
+Read the
+[[https://rcc.uchicago.edu/docs/using-midway/index.html#batch-jobs][RCC
+introduction]] and then head over to the
+[[https://slurm.schedmd.com/overview.html][official documentation]]. To
+understand how the RCC compute ecosystem and get futher information on
+RCC usage, read
+[[https://github.com/rcc-uchicago/SLURM_Workshop_2020/blob/main/Slides/Running_Jobs_at_RCC_fall.pdf][slides
+from UChicago Slurm workshop.]] This
+[[https://slurm.schedmd.com/pdfs/summary.pdf][two-page PDF]] lists
+almost all the relevant commands you might need.
+
+- =sbatch=: this command submits jobs (=.sbatch= scripts) to the job
+  scheduler on the cluster
+
+  - Instead of writing a separate sbatch file for each script you might
+    want to run using SLURM, you can pass the particular script/filename
+    as an argument using the =–export= option.
+
+  - It is possible to set job dependencies in Slurm: Slurm will not
+    start a job until the specified dependecies are satified. To set job
+    dependencies, specify the dependency type and job ID in
+    =–dependency= option.
+
+- =sinteractive=: start an interactive session on the server
+
+- =squeue –user=jdingel=: list running and queued jobs for the relevant
+  users
+
+- My preferred =squeue= command is the following:
+
+  #+BEGIN_SRC sh
+      	squeue --user=jdingel  --format="%.17i %.13P %.20j %.8u %.8T %.9M %.9l %.6D %R" #jdjobs
+
+  #+END_SRC
+
+  This provides a good bit more information about each job.
+
+- =rcchelp sinfo=: produce a summary of the partitions on Midway
+
+- How to only see really costly jobs:
+
+  #+BEGIN_SRC sh
+      	rcchelp usage --byjob | grep '[0-9][0-9][0-9]\.[0-9][0-9][[:blank:]]|'
+
+  #+END_SRC
+
+  Without options, =rcchelp usage –byjob= provides a complete history of
+  job submissions. Piping it to grep to select only lines containing a
+  number in the form ###.## returns only jobs that used at least 100
+  service units.
+
+*** Jumping between MacOS GUI and Terminal
+    :PROPERTIES:
+    :CUSTOM_ID: jumping-between-macos-gui-and-terminal
+    :END:
+
+A few tips if you're using Terminal on your Mac but not a 100%
+command-line ninja:
+
+- You can drag the path of a Mac folder into Terminal (or Stata) by
+  dragging the folder icon at the top of its Finder window into the
+  Terminal prompt
+  ([[https://twitter.com/lukestein/status/1179792864630296578][via Luke
+  Stein]])
+
+- Typing =‘open . ‘= in any directory in the Terminal will open that
+  folder in the Finder
+  ([[https://twitter.com/FlorianOswald/status/1179779138892292096][via
+  Florian Oswald]])
+
+*** Other resources
+    :PROPERTIES:
+    :CUSTOM_ID: other-resources
+    :END:
+
+- [[https://unix.stackexchange.com/questions/6/what-are-your-favorite-command-line-features-or-tricks]]
+
+- MIT's [[https://hacker-tools.github.io/][Hacker Tools]] course
+
+- UChicago
+  [[https://rcc.uchicago.edu/support-and-services/workshops-and-training][RCC
+  Workshops and Training]]
+
+** Aesthetics and visualization
+   :PROPERTIES:
+   :CUSTOM_ID: aesthetics-and-visualization
+   :END:
+
+These are Jonathan's standards, and he's willing to argue for them.
+
+- Generally, follow Edward Tufte's
+  [[https://www.edwardtufte.com/tufte/books_vdqi][/Visual Display of
+  Quantitative Information/]]. Mostly important, maximize the
+  [[https://www.coursera.org/learn/python-plotting/lecture/qFnP9/graphical-heuristics-data-ink-ratio-edward-tufte][data-ink
+  ratio]].
+
+- At minimum, let's adhere to Schwabish
+  "[[https://www.aeaweb.org/articles?id=10.1257/jep.28.1.209][An
+  Economist's Guide to Visualizing Data]]" (/JEP/ 2014)
+
+- Never make a graphic with fewer than a dozen data points. A dozen data
+  points belong in a table.
+
+- Please impose =graphregion(color(white))= on every =twoway= plot
+  created in Stata.
+
+Jonathan's projects also typically adhere to these additional
+guidelines:
+
+- We want our figures to be interpretable in black and white, in case
+  someone prints the slides or paper. Differentiate lines and points by
+  pattern or symbol in addition to color.
+
+- Stata legends should not have borders. Use =lcolor(white)= within the
+  =legend()= option in =twoway= graphs (=lstyle(none)= leaves a light
+  gray box).
+
+- Use =bottomrule=, =toprule=, and =midrule= from the =booktabs= package
+  instead of =hline= to make LaTeXtables look nicer.
+
+- We may want different notes in the slides, paper, and logbook for the
+  same figure or table. Therefore, write the notes for an exhibit in the
+  LaTeXfile that contains it (or, at minimum, to a separate LaTeXfile),
+  not directly onto the exhibit.
+
+- Similarly, do not make the title of an exhibit part of the image
+  itself. We write them in the LaTeXfiles instead.
+
+- A figure that is easy to read in the paper may be annoying to read
+  when you are in the back of a long room watching a presentation on a
+  projector. For this reason, we sometimes generate a slides version of
+  a figure with larger text and/or symbols.
+
+- In general, err on the side of making the text on axis labels larger
+  for all versions of figures. It is rare to overshoot and have text
+  that is too large.
+
+** Manuscript preparation
+   :PROPERTIES:
+   :CUSTOM_ID: manuscript-preparation
+   :END:
+
+Before distributing a draft, use automated tools to validate the text.
+Within =paper/reviewing=, there is a Makefile that
+
+- reports repeated words to avoid "the the" errors
+
+- changes references to be "tight": =Table\scriptstyle\sim\ref= rather
+  than =Table \ref=
+
+- prints hard-coded numbers for verification or replacement
+
+- runs ChkTeX to check LaTeXsemantics
+
+- runs TeXtidote to check grammar and spelling
+
+- If you haven't installed
+  [[https://ctan.org/pkg/chktex?lang=en][ChkTeX]], Macintosh
+  installation instrutions are available at
+  [[http://www2.hawaii.edu/~ramonf/ChkTeXonMacOSX/index.html]].
+
+- TeXtidote is available from
+  [[https://github.com/sylvainhalle/textidote]]. To install on Mac OS X,
+  install the
+  [[https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html][JDK]].
+
+** Notes on Julia
+   :PROPERTIES:
+   :CUSTOM_ID: notes-on-julia
+   :END:
+
+Jonathan prefers Julia to Matlab.
+
+**** Julia resources
+     :PROPERTIES:
+     :CUSTOM_ID: julia-resources
+     :END:
+
+Jonathan learned Julia by starting with the
+[[https://lectures.quantecon.org/jl/index_learning_julia.html][QuantEcon
+introduction to Julia]].
+
+Here are some helpful resources:
+
+1. [[https://julialang.org][julialang.org]]: for installation and
+   general info about julia: blogs, publications, conference
+
+2. [[https://docs.julialang.org/en/stable/manual/introduction/][docs.julialang.org/en/stable/manual/introduction]]:
+   excellent manual for julia
+
+3. [[https://lectures.quantecon.org/jl/][lectures.quantecon.org/jl]]: an
+   excellent manual for Julia with a macro vibe
+
+4. [[https://github.com/bkamins/Julia-DataFrames-Tutorial][github.com/bkamins/Julia-DataFrames-Tutorial]]:
+   excellent tutorial on how to read/use DataFrames in Julia
+
+5. [[https://www.juliabloggers.com/][juliabloggers.com]]: to keep up
+   with advancements in Julia
+
+6. [[http://www.johnmyleswhite.com/][johnmyleswhite.com]]: for
+   interesting discussions about performance in Julia
+
+List of very useful packages:
+
+- [[https://github.com/JuliaData/DataFrames.jl][DataFrames.jl]]:
+  DataFrames in Julia
+
+- [[https://github.com/davidanthoff/ReadStat.jl][ReadStat.jl]]: read
+  =dta= files in Julia
+
+- [[https://github.com/JuliaIO/JLD.jl][JLD.jl]]: fantastic way of
+  storing output in Julia
+
+- [[https://github.com/JuliaNLSolvers/Optim.jl][Optim.jl]]: General
+  optimization in julia
+
+- [[https://github.com/johnmyleswhite/Calculus.jl][Calculus.jl]]: for
+  automatic diffentiation in Julia (very practical to check your
+  analytical expressions of gradients and hessians)
+
+**** Notes on using Julia on UChicago's Midway computing cluster
+     :PROPERTIES:
+     :CUSTOM_ID: notes-on-using-julia-on-uchicagos-midway-computing-cluster
+     :END:
+
+- You cannot connect to the external internet from Midway's compute
+  nodes. Julia's packages are pulled from Github, so you must install
+  packages in Julia (and in Stata) when running on a login node.
+
+- You can =Pkg.activate(".")= on a compute node, but you cannot
+  =Pkg.instantiate()= on a compute node. You need to install packages,
+  define the =Project.toml=, =Pkg.instantiate()= and precompile (=using=
+  commands once) on a login node before moving to the compute nodes.
+
+**** Notes on managing package dependencies in Julia code
+     :PROPERTIES:
+     :CUSTOM_ID: notes-on-managing-package-dependencies-in-julia-code
+     :END:
+
+Running Julia code will involve packages. Here's how we manage them in
+our repositories.
+
+- [[https://julialang.github.io/Pkg.jl/v1/toml-files/][=Project.toml=
+  and =Manifest.toml=]]
+
+  - These two files are central to =Pkg=, Julia's builtin package
+    manager. They make it possible to instantiate the exact same package
+    environment on different machines.
+
+  - =Project.toml= describes the project on a high level. The package
+    dependencies and compatibility constraints are listed in the project
+    file.
+
+  - =Manifest.toml= is an absolute record of the state of the packages
+    in the environment. This is not pleasant to read.
+
+- In each repository, we create a task called =setup_environment= that
+  defines all package dependencies using the =Project.toml= and
+  =Manifest.toml= files.
+
+- In a Julia script, we set the active environment using the following
+  commands:
+
+  #+BEGIN_EXAMPLE
+      import Pkg
+      Pkg.activate("../input/Project.toml")
+      using package_name
+  #+END_EXAMPLE
+
+  While we only explicitly name =Project.toml= as an input in this
+  script, this presumes that the corresponding =Manifest.toml= file is
+  available in the same directory.
+
+- In each Makefile that executes a Julia script, we provide these =toml=
+  files as inputs by creating symbolic links to =setup_environment=:
+
+  #+BEGIN_EXAMPLE
+      ../input/Project.toml: ../../setup_environment/output/Project.toml | ../input/Manifest.toml ../input
+      	ln -s $< $@
+      ../input/Manifest.toml: ../../setup_environment/output/Manifest.toml | ../input
+      	ln -s $< $@
+  #+END_EXAMPLE
+
+  Note that we define =Manifest.toml= as a pre-requisite for
+  =Project.toml=. If a list of pre-requisities is generated by parsing
+  the Julia script for all files that start with =../input/=, only
+  =Project.toml= will be flagged. Making =Manifest.toml= a pre-requisite
+  of =Project.toml= ensures that both files appear in the =input=
+  folder.
+
+** Notes on Stata
+   :PROPERTIES:
+   :CUSTOM_ID: notes-on-stata
+   :END:
+
+Stata usage among older economists may just reflect path dependence. It
+has a number of shortcomings, such as no proper package mangagement.
+Beware of dumb [[https://ifs.org.uk/docs/stata_gotchasJan2014.pdf][Stata
+gotchas]].
+
+**** Command-line execution
+     :PROPERTIES:
+     :CUSTOM_ID: command-line-execution
+     :END:
+
+For old versions (before Stata 16), a few Stata commands only work in
+"interactive" mode and not when Stata is invoked at the command line.
+
+- =graph export=: "ps and eps are available for all versions of Stata;
+  png and tif are available for all versions of Stata except
+  Stata(console) for Unix; pdf is available only for Stata for Windows
+  and Stata for Mac." See
+  [[https://www.stata.com/manuals13/g-2graphexport.pdf#g-2graphexport]].
+  We usually choose eps format.
+
+**** Temporary files
+     :PROPERTIES:
+     :CUSTOM_ID: temporary-files
+     :END:
+
+Stata loads at most one dataset at a time, thus opening a dataset will
+cause Stata to discard the dataset that is currently in memory. This
+constraint may push you to consider saving lots of intermediate output
+or temporary files to the =output= folder of your task. Don't. Use
+Stata's =tempfile= command instead.
+
+Here is a trivial example
+
+#+BEGIN_EXAMPLE
+    clear
+    use "exampw1.dta", clear
+    tempfile temp1    // create a temporary file
+    save "`temp1'"      // save memory into the temporary file
+    use "exampw2.dta", clear
+    merge 1:1 v001 v002 v003 using "`temp1'" // use the temporary file
+#+END_EXAMPLE
+
+**** Evaluating inequalities
+     :PROPERTIES:
+     :CUSTOM_ID: evaluating-inequalities
+     :END:
+
+In Stata, missing numeric observations take the value of positive
+infinity. Thus, when evaluating inequalities, $.>X$ is true for any $X$.
+I prefer using the command =inrange( )= to avoid this issue. Consider
+the following two ways of generating a dummy indicating that x1 takes a
+positive value:
+
+#+BEGIN_EXAMPLE
+    gen byte positive1 = 1 if x1>=0
+    gen byte positive2 = (inrange(x1,0,.)==1)
+#+END_EXAMPLE
+
+The first command will cause positive1 to be true if x1 is non-negative
+or if x1 is missing. By contrast, the second command will set positive2
+to true only if x1 is non-negative and non-missing.
+
+** Running Windows
+   :PROPERTIES:
+   :CUSTOM_ID: running-windows
+   :END:
+
+If scientific computing lives at the Linux command line, then being a
+Windows users can be tricky. The two parts of our workflow that are most
+difficult to implement on Windows are executing Makefiles and creating
+symbolic links.
+
+For now, we recommend simply installing Ubuntu on Windows Subsystem for
+Linux (WSL). Here are instructions:
+[[https://ubuntu.com/tutorials/install-ubuntu-on-wsl2-on-windows-10][Install
+Ubuntu on WSL2 on Windows 10]]. You will need to install the Linux
+versions of all applications, such as R, LaTeX, and Stata. This is
+genuine Ubuntu; it will not invoke your Windows executables.
+
+** Getting started
+   :PROPERTIES:
+   :CUSTOM_ID: getting-started
+   :END:
+
+If you just joined our team, welcome. A few suggestions about getting
+started:
+
+- Be prepared to get stumped and make mistakes. Ask the coauthors and
+  RAs for help. We've all been there. Do not struggle alone in silence.
+
+- An existing project is a trove of material demonstrating how we work
+  in practice. Ask a coauthor to add you to a repository so that you can
+  read through others' pull request reviews.
+
+- Some RAs think mastering command-line Git is better than using a GUI
+  app: "using the command line for Git forces you to know and understand
+  the Git commands you issue."
+
+- An existing project is a trove of material demonstrating how we work
+  in practice. Read existing Makefiles to learn how Make works.
+
+- ChatGPT is very good at both explaining shell scripts and composing
+  new ones based on precise instructions. ChatGPT is a tool that you
+  should leverage. You are responsible for your outputs.
+
+- Try to apply our computing tools and workflow to research substance
+  that you've already mastered. Were you an RA? Did you write a thesis?
+  Take that data and code and get it on GitHub, take your Word document
+  and write it in LaTeX, write a Makefile to replace your =master.R=,
+  and so forth.
+
+- We hope that one of your first assigned tasks will be "refactoring"
+  code (improving code without creating new functionality). Because the
+  existing code already has valid inputs and outputs, this assignment
+  will provide a complete description of the pre-requisites and a clear
+  benchmark by which your work will be evaluated. Look for the
+  "refactoring/rewriting" label on GitHub issues.
+
+- We don't do [[https://en.wikipedia.org/wiki/Pair_programming][pair
+  programming]], but you should aim to work on code live in front of
+  other team members during your early weeks. They'll notice shortcuts
+  and tools you're failing to deploy as you work.
+
+[fn:1] I owe this strategy to Patrick Ball's principled data processing
+       presentation. See
+       [[https://www.youtube.com/watch?v=ZSunU9GQdcI&t=28m00s][28:00-35:20]]
+       of his talk.
+
+[fn:2] The =dot= command requires
+       [[https://www.graphviz.org/][graphviz]]. This is likely installed
+       already on your Linux system; on OS X, type
+       =brew install graphviz= if you have use the Homebrew package
+       manager.
+
+[fn:3] Type =help creturn= in Stata for exhaustive documentation of the
+       available arguments.
+
+[fn:4] Please refer to this
+       [[https://stackoverflow.com/questions/43767866/slurm-srun-vs-sbatch-and-their-parameters][stackoverflow
+       post]] for details on the differences between =sbatch= and
+       =srun=. According to the SLURM documentation, "=srun= is used to
+       submit a job for execution in real time", while "=sbatch= is used
+       to submit a job script for later execution." In essence, =srun=
+       is interactive and blocking (output are in your terminal ,and you
+       can't do anything in the terminal until =srun= is finished),
+       while =sbatch= is batch processing and non-blocking (outputs are
+       redirected to other files and, without the =-W= flag, you can run
+       other command while =sbatch= is running).
+
+[fn:5] Some of my coauthors have had poor experiences using SourceTree
+       on their Windows machines.
+
+[fn:6] Git Basics
+       [[https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes#_pushing_remotes][2.5]]
+       on =git push=: "This command works only if you cloned from a
+       server to which you have write access and if nobody has pushed in
+       the meantime. If you and someone else clone at the same time and
+       they push upstream and then you push upstream, your push will
+       rightly be rejected. You'll have to fetch their work first and
+       incorporate it into yours before you'll be allowed to push."
+
+[fn:7] For details, see
+       [[https://perishablepress.com/remove-macosx-ds-store-zip-files-mac/]].

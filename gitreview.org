@@ -1,0 +1,235 @@
+* Reviewing code on GitHub
+
+GitHub offers a bunch of browser-based tools supporting code review and
+comments. Jonathan much prefers this method of providing feedback over
+writing comments in files. One merit is that the history of feedback
+persists without cluttering up active code. Another is that threaded
+conversations are much cleaner than writing back-and-forth within code.
+
+** Code review process
+    :PROPERTIES:
+    :CUSTOM_ID: code_review_process
+    :END:
+
+Given a task, the default process for writing code and submitting it for
+review is the following:
+
+1. Create a new branch when you create a new task
+   ([[https://github.com/gslab-econ/ra-manual/wiki/Tasks][G&S]]: "The
+   assignee should create a separate git branch for each task that
+   involves code or output stored in the repository.")
+
+2. Commit your work on this new branch. A complete task includes a
+   =Makefile=.
+
+3. In addition to creating a =code= folder, write a =readme.md= in the
+   task folder that explains what it does.
+
+4. Submit a pull request when your code is ready to be reviewed.
+
+5. Team uses the pull request to review code and have a conversation
+   about the task
+
+6. Additional commits are made on the branch in response to discussion
+   and feedback.
+
+7. Finalized task is added to master branch using
+   [[https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges#squash-and-merge-your-commits][a
+   merge that squashes]] the branch's commits.
+
+A reviewer will typically execute the following steps when reviewing a
+pull request.
+
+1. Run =make= in =tasks/task_graph= to create =task_flow_branchdiff.png=
+   (Note: in order for the graph to be informative, your branch must be
+   up-to-date with main.)
+
+2. Referencing =task_flow_branchdiff.png=, delete all input and output
+   folders in the tasks that were created or modified on the branch.
+
+3. Run =make= in the tasks that were created or modified on the branch.
+   Verify that committed reports and outputs match those generated on
+   the reviewer's machine.
+
+4. Review the code.
+
+5. Compile the paper, slides, and logbook to review them.
+
+The person submitting the request---who will select themselves as the
+"assignee" on GitHub---should go through these steps before submitting a
+pull request to catch common bugs in advance. It is ideal if the
+reviewer can immediately focus on the substance of the code and not have
+to spend time notifying the assignee about errors in scripts or
+=Makefile=s.
+
+We use GitHub actions to automatically check that Makefiles are valid
+when a pull request is submitted. You can see the status of these checks
+on the GitHub pull request page. If any fail, fix the mistakes and then
+re-request review to run the checks again. Note that you can also run
+the checks manually by executing the shell scripts in
+=tasks/check_makefiles=. Similarly, running =make= in
+=tasks/maintenance= flags scripts and =Makefile=s that violate best
+practices or our style preferences.
+
+When reviewing a pull request, you should check the code for correctness
+and efficiency. Consult the logbook entry on writing code
+([[#sec:writing-code][[sec:writing-code]]]) for our style preferences.
+
+** Notes on the process
+    :PROPERTIES:
+    :CUSTOM_ID: notes-on-the-process
+    :END:
+
+These notes are for the assignee, but the reviewer should also be
+checking for compliance with these guidelines.
+
+*** Commit data reports
+     :PROPERTIES:
+     :CUSTOM_ID: commit-data-reports
+     :END:
+
+We have tools in place to generate reports that summarize the
+characteristics of datasets. In Stata, datasets should be saved using
+the =save_data= command, as it automatically generates these reports.
+The command has the additional benefit of enforcing that datasets have
+unique, non-missing keys which are specified with the =key()= option
+(see the section dedicated to keys in
+[[https://web.stanford.edu/~gentzkow/research/CodeAndData.pdf][Gentzkow
+and Shapiro's Code and Data]] for why this is a sensible requirement for
+your datasets). We have similar tooling for =R= and =Python=.
+
+By committing the reports to GitHub, we can track changes to datasets.
+This practice allows us to quickly identify the reason for a change in
+results, either when run by our collaborators on a different machine or
+by someone who is replicating our work. Ensure that you have committed
+the reports for all datasets that you have created or modified before
+submitting a pull request.
+
+*** Avoid large pull requests if possible
+     :PROPERTIES:
+     :CUSTOM_ID: avoid-large-pull-requests-if-possible
+     :END:
+
+Similar to the rule that more commits are better than fewer commits, it
+is better to have modest-sized pull requests at higher frequency than
+gargantuan pull requests at lower frequency. Smaller pull requests are
+not only more convenient for the reviewer; they also reduce merge
+conflicts and make it easier to track down bugs later. Both commits and
+pull requests require brief messages or titles, which capture the
+changes that occurred. The brevity of the messages hints that commits
+and pull requests are designed to make a single change and to process
+the set of changes related to a single task, respectively.
+
+*** Wait for approval before merging into main
+     :PROPERTIES:
+     :CUSTOM_ID: wait-for-approval-before-merging-into-main
+     :END:
+
+Sometimes it makes sense to have multiple reviewers for a pull request.
+For example, in a pull request that adjusts content within the paper,
+the authors will likely all want to sign off on the changes. You should
+wait for the reviewers' consensus approval before merging into main.
+
+*** Resolve merge conflicts
+     :PROPERTIES:
+     :CUSTOM_ID: resolve-merge-conflicts
+     :END:
+
+During this process, you may be told that there are merge conflicts
+between your branch and main that must be addressed before the pull
+request can be completed. This message indicates that your branch and
+main have made changes to the same files. You can easily resolve these
+conflicts from the terminal. First, run =git pull= on the main branch to
+get the latest changes. Then, switch to your branch and run
+=git merge main=. Git lists the files that contain these conflicts (see
+progress with =git status=), marks the problematic lines within the
+files, and will not complete the merge until you manually select the
+changes that you want to keep. See this guide from GitHub for
+[[https://help.github.com/articles/resolving-a-merge-conflict-using-the-command-line/][resolving
+merge conflicts using the command line]]. Text editors often have tools
+to assist in resolving merge conflicts. See here for VS Code's
+[[https://code.visualstudio.com/docs/editor/versioncontrol#_merge-conflicts][merge
+conflict resolution interface]].
+
+*** Handle untracked files
+     :PROPERTIES:
+     :CUSTOM_ID: handle-untracked-files
+     :END:
+
+=git status= informs you of any untracked files sitting on your branch.
+Untracked files should be committed if you want to include them in the
+pull request. Sometimes these files can prevent you from executing a
+merge (e.g., the files are artifacts from your work on another branch,
+and the merge would overwrite your local copies). If a file has relevant
+changes, you should commit it before completing the merge. If you simply
+want to take the copy of the file from the branch that you are merging
+in---since you did not edit it on your branch, or it is no longer
+relevant---you can safely delete it. You can easily delete untracked
+files with =git clean=. Run =git clean -n= to see what files will be
+deleted, and then run =git clean -f= to delete them.
+
+*** Add packages to setup_environment
+     :PROPERTIES:
+     :CUSTOM_ID: add-packages-to-setup_environment
+     :END:
+
+If you use a package in Stata, R, Python, or Julia, you should add it to
+the appropriate =setup_environment= file before submitting a pull
+request. This ensures that the code will run on other machines when
+proper setup instructions are followed.
+
+** Commenting on commits
+    :PROPERTIES:
+    :CUSTOM_ID: commenting-on-commits
+    :END:
+
+The screenshots in these examples show BitBucket, a service similar to
+GitHub.
+
+*** Comment on a file
+     :PROPERTIES:
+     :CUSTOM_ID: comment-on-a-file
+     :END:
+
+Jonathan wrote two comments about data visualization on commit
+=abf9191=. Scrolling through the commit webpage, Jonathan clicks on
+"comment" for =output/figures/summarystats/device_byzip.eps= and says
+the following:
+
+[[figures/BitBucket_screenshot_commenting1.png]]
+
+Ningyin can reply to the comment to ask for clarification, and Jonathan
+can link to this commit comment when assigning tasks.
+
+*** Comment on a line
+     :PROPERTIES:
+     :CUSTOM_ID: comment-on-a-line
+     :END:
+
+You can also write comments on individual lines of a file. Jonathan
+spotted a "force" option on line 99 of =code/gen_census_data.do= and
+wrote a comment seeking clarification. He embeds his code suggestion as
+part of the comment, complete with language-specific syntax
+highlighting.
+
+[[figures/BitBucket_screenshot_commenting2.png]]
+
+** Submit a GitHub pull request review
+    :PROPERTIES:
+    :CUSTOM_ID: submit-a-github-pull-request-review
+    :END:
+
+When making your first comment, select the "Start a review" option to
+initiate a review. You can track the files that you have reviewed by
+clicking on the "Viewed" button in the top right corner of the file in
+the "Files changed" tab. After you have reviewed all files, click the
+"Review changes" button in the top right corner of the page, write any
+summary comments, and select "Approve" or "Request changes". All the
+comments that you made will then be submitted, and the assignee will be
+notified. If you are interested in reviewing pull requests outside a
+browser, [[https://cli.github.com/][GitHub command line]] has commands
+for reviewing pull requests from the terminal (and other GitHub
+operations that are usually done from the browser). There are also
+text-editor plugins that allow you to review pull requests, such as
+[[https://marketplace.visualstudio.com/items?itemName=GitHub.vscode-pull-request-github][GitHub
+Pull Requests and Issues]] for VS Code.
