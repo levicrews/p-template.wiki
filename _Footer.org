@@ -1,1 +1,1 @@
-Adapted by [[https://www.levicrews.com/][Levi Crews]] from the [[https://github.com/jdingel/projecttemplate][project template]] by [[http://www.jdingel.com/][Jonathan Dingel]].
+Adapted by [[https://www.levicrews.com/][Levi Crews]] from the [[https://github.com/jdingel/projecttemplate][project template]] developed by [[http://www.jdingel.com/][Jonathan Dingel]].
